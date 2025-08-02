@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>北榮玉里/鳳林分院-匿名篩檢預約系統</title>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', sans-serif;
+            background-color: #FFF8F0;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+        }
+        h1 {
+            color: #FF6F61;
+            font-size: 32px;
+        }
+        form {
+            background: #FFFFFF;
+            border: 2px dashed #FFB6B9;
+            border-radius: 20px;
+            display: inline-block;
+            padding: 20px 30px;
+            margin-top: 20px;
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+        }
+        label {
+            display: block;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        input, select {
+            width: 95%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: 1px solid #FFB6B9;
+            font-size: 16px;
+        }
+        input::placeholder {
+            color: #aaa;
+        }
+        button {
+            background-color: #FF6F61;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #FF857A;
+        }
+        ul {
+            text-align: left;
+            display: inline-block;
+            margin-top: 20px;
+            background: #FFF0F5;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #FFC1CC;
+            font-size: 16px;
+            max-width: 600px;
+        }
+        a {
+            color: #FF6F61;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>北榮玉里/鳳林分院-匿名篩檢預約系統</h1>
+    <p>本院同時提供 第四代抗原/抗體檢測、梅毒篩檢</p>
+    <p>歡迎加入官方Line帳號：<a href="https://lin.ee/9PmioKz">@654qohkn</a>，提供諮詢及預約服務。</p>
+    <p>聯繫電話：<br>玉里：03-8883141 轉1103<br>鳳林：03-8764539 轉612</p>
+    <form action="https://formsubmit.co/你的chyeh3vghtpe@gmail.com" method="POST">
+  
+    <h2>預約表單注意事項</h2>
+    <ul>
+        <li>匿稱：填寫暱稱或代號即可。</li>
+        <li>連絡電話：僅用於緊急聯繫。</li>
+        <li>E-mail：用於收到預約確認信息。</li>
+        <li>Line App ID：可留下ID或主動加入官方Line帳號。</li>
+        <li>預約時間即諮詢及檢驗服務開始時間，請準時到達，逾時不候或視為放棄。</li>
+        <li>如要取消或改期，請來電或以官方Line App告知，重複預約系統將自動取消所有時段，避免影響他人使用。</li>
+        <li>請珍惜預約資源，如多次遲到、無故不到，可能取消篩檢及諮詢資格。</li>
+        <li>請攜帶健保卡備用(僅以備急需使用，匿名篩檢不會記錄健保卡資訊)。</li>
+        <li>篩檢地點與時間，預約成功後，以官方Line App或者E-mail通知。</li>
+    </ul>
+
+    <form action="https://formsubmit.co/chyeh3vghtpe@gmail.com" method="POST">
+        <label>匿稱：<input type="text" name="nickname" required placeholder="暱稱 或 代號"></label>
+        <label>連絡電話：<input type="tel" name="phone" required placeholder="僅用於緊急聯繫"></label>
+        <label>E-mail：<input type="email" name="email" required placeholder="用於收到預約確認信息"></label>
+        <label>Line帳號：<input type="text" name="line_id" required placeholder="歡迎主動加入官方Line，溝通預約更順暢"></label>
+
+        <label>預約地點及週幾：
+            <select name="location_date" id="location_date" required>
+                <option value="">請選擇</option>
+                <option value="鳳林-週一">每週一：鳳林榮院</option>
+                <option value="鳳林-週二">每週二：鳳林榮院</option>
+                <option value="玉里-週三">每週三：玉里榮院</option>
+                <option value="玉里-週四">每週四：玉里榮院</option>
+                <option value="其他">週五至週日及特殊時段，請以Line或電話詢問</option>
+            </select>
+        </label>
+
+        <label>預約時間：
+            <select name="time" id="time" required>
+                <option value="">請先選擇地點與日期</option>
+            </select>
+        </label>
+
+        <input type="hidden" name="_next" value="https://你的感謝頁面.com/thankyou">
+        <input type="hidden" name="_captcha" value="false">
+
+        <button type="submit">送出預約</button>
+    </form>
+
+    <script>
+        const timeSelect = document.getElementById('time');
+        const locationDateSelect = document.getElementById('location_date');
+
+        const timeSlots = {
+            '鳳林-週一': ['09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30', '19:30'],
+            '鳳林-週二': ['13:30', '14:30', '15:30', '16:30'],
+            '玉里-週三': ['09:30', '10:30', '11:30', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'],
+            '玉里-週四': ['09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30']
+        };
+
+        const reservedSlots = ['鳳林-週一_10:30', '玉里-週三_14:00'];
+
+        locationDateSelect.addEventListener('change', function() {
+            const selected = this.value;
+            timeSelect.innerHTML = '<option value="">請選擇</option>';
+            if (timeSlots[selected]) {
+                timeSlots[selected].forEach(time => {
+                    const slotKey = selected + '_' + time;
+                    const option = document.createElement('option');
+                    option.value = time;
+                    option.textContent = reservedSlots.includes(slotKey) ? time + '（已預約）' : time;
+                    if (reservedSlots.includes(slotKey)) {
+                        option.disabled = true;
+                    }
+                    timeSelect.appendChild(option);
+                });
+            } else if (selected === '其他') {
+                const option = document.createElement('option');
+                option.value = '請以Line或電話詢問';
+                option.textContent = '請以Line或電話詢問';
+                timeSelect.appendChild(option);
+            }
+        });
+
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(event) {
+            const selectedLocation = locationDateSelect.value;
+            const selectedTime = timeSelect.value;
+            if (selectedLocation === '其他' || selectedTime === '請以Line或電話詢問') {
+                event.preventDefault();
+                window.open('https://lin.ee/9PmioKz', '_blank');
+                alert('請透過Line與我們聯繫預約！');
+            }
+        });
+    </script>
+</body>
+</html>
