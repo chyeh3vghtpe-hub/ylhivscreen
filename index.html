@@ -77,6 +77,9 @@
     <h1>北榮玉里/鳳林分院-匿名篩檢預約系統</h1>
     <p>本院同時提供 第四代抗原/抗體檢測、梅毒篩檢</p>
     <p>歡迎加入官方Line帳號：<a href="https://lin.ee/9PmioKz">@654qohkn</a>，提供諮詢及預約服務。</p>
+    <p>篩檢地點：週一、二：鳳林榮院；週三、四：玉里榮院；</p>
+                <p>週五至週日及特殊時段：另行預約</p>
+    <p>本院同時提供 第四代抗原/抗體檢測、梅毒篩檢</p>
     <p>聯繫電話：<br>玉里：03-8883141 轉1103<br>鳳林：03-8764539 轉612</p>
     <form action="https://formsubmit.co/你的chyeh3vghtpe@gmail.com" method="POST">
   
@@ -99,20 +102,17 @@
         <label>E-mail：<input type="email" name="email" required placeholder="用於收到預約確認信息"></label>
         <label>Line帳號：<input type="text" name="line_id" required placeholder="歡迎主動加入官方Line，溝通預約更順暢"></label>
 
-        <label>預約地點及週幾：
+        <label>預約日期：<input type="date" name="booking_date" id="booking_date" required></label>
+
+        <label>預約地點：
             <select name="location_date" id="location_date" required>
-                <option value="">請選擇</option>
-                <option value="鳳林-週一">每週一：鳳林榮院</option>
-                <option value="鳳林-週二">每週二：鳳林榮院</option>
-                <option value="玉里-週三">每週三：玉里榮院</option>
-                <option value="玉里-週四">每週四：玉里榮院</option>
-                <option value="其他">週五至週日及特殊時段，請以Line或電話詢問</option>
+                <option value="">請先選擇預約日期</option>
             </select>
         </label>
 
         <label>預約時間：
             <select name="time" id="time" required>
-                <option value="">請先選擇地點與日期</option>
+                <option value="">請先選擇地點</option>
             </select>
         </label>
 
@@ -125,6 +125,7 @@
     <script>
         const timeSelect = document.getElementById('time');
         const locationDateSelect = document.getElementById('location_date');
+        const bookingDateInput = document.getElementById('booking_date');
 
         const timeSlots = {
             '鳳林-週一': ['09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30', '19:30'],
@@ -132,8 +133,22 @@
             '玉里-週三': ['09:30', '10:30', '11:30', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'],
             '玉里-週四': ['09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30']
         };
+      
+              const reservedSlots = ['鳳林-週一_09:30', '玉里-週三_09:30'];
 
-        const reservedSlots = ['鳳林-週一_10:30', '玉里-週三_14:00'];
+
+        bookingDateInput.addEventListener('change', function() {
+            const date = new Date(this.value);
+            const day = date.getDay();
+            let locationOptions = '<option value="">請選擇</option>';
+            if (day === 1) locationOptions += '<option value="鳳林-週一">週一：鳳林榮院</option>';
+            if (day === 2) locationOptions += '<option value="鳳林-週二">週二：鳳林榮院</option>';
+            if (day === 3) locationOptions += '<option value="玉里-週三">週三：玉里榮院</option>';
+            if (day === 4) locationOptions += '<option value="玉里-週四">週四：玉里榮院</option>';
+            if (day === 5 || day === 6 || day === 0) locationOptions += '<option value="其他">週五至週日及特殊時段，請以Line或電話詢問</option>';
+            locationDateSelect.innerHTML = locationOptions;
+            timeSelect.innerHTML = '<option value="">請先選擇地點</option>';
+        });
 
         locationDateSelect.addEventListener('change', function() {
             const selected = this.value;
